@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin Ohandja — Développeur Logiciel (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4b46a123b26daaac===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1C1D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5E5E5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F7',
+        'light-surface-container': '#F2F2F2',
+        'light-surface-container-high': '#E6E6E6',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#5E5E5F',
+        'light-outline': '#111111',
+        'light-outline-variant': '#D4D4D4',
+        'light-shadow': '#111111',
+        'dark-primary': '#EDEDED',
+        'dark-on-primary': '#141516',
+        'dark-primary-container': '#2A2C2F',
+        'dark-on-primary-container': '#EDEDED',
+        'dark-secondary': '#A3A6AB',
+        'dark-on-secondary': '#141516',
+        'dark-background': '#141516',
+        'dark-on-background': '#EDEDED',
+        'dark-surface': '#141516',
+        'dark-surface-container-low': '#1B1C1E',
+        'dark-surface-container': '#202224',
+        'dark-surface-container-high': '#2A2C2F',
+        'dark-on-surface': '#EDEDED',
+        'dark-on-surface-variant': '#A3A6AB',
+        'dark-outline': '#3A3D42',
+        'dark-outline-variant': '#2B2D30',
+        'dark-shadow': '#000000',
+      },
+      borderRadius: {
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Mono"', 'sans-serif'],
+        'title': ['"Red Hat Mono"', 'sans-serif'],
+        'body': ['"Red Hat Mono"', 'sans-serif'],
+        'label': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between w-full max-w-md mx-auto px-gutter-md py-gutter-lg gap-gutter-xl">
+
+    <!-- Top Bar (Right-aligned, wraps cleanly on mobile) -->
+    <header class="w-full flex flex-col items-end gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+        <!-- Language Switcher -->
+        <nav aria-label="Sélecteur de langue" class="inline-flex items-center border border-light-outline dark:border-dark-outline rounded-none">
+          <button type="button" aria-pressed="true" class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">FR</span>
+          </button>
+          <button type="button" aria-pressed="false" class="px-gutter-sm py-gutter-xs bg-light-surface text-light-on-surface-variant dark:bg-dark-surface dark:text-dark-on-surface-variant font-label text-label-sm border-l border-light-outline dark:border-dark-outline">
+            <span data-design-text-token="label-sm">EN</span>
+          </button>
+        </nav>
+
+        <!-- Theme Switcher Dropdown -->
+        <div id="theme-dropdown" class="relative inline-block">
+          <button id="theme-toggle-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Sélecteur de thème" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline rounded-none font-label text-label-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
+            <span id="theme-active-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">light_mode</span>
+            <span id="theme-active-label" data-design-text-token="label-sm">Clair</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="theme-menu" role="menu" class="hidden absolute right-0 mt-1 min-w-[144px] z-40 bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-none shadow-[4px_4px_0px_0px_#111111] dark:shadow-[4px_4px_0px_0px_#000000] py-1">
+            <button type="button" role="menuitem" data-theme="light" class="w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-left font-label text-label-sm text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">light_mode</span>
+              <span data-design-text-token="label-sm">Clair</span>
+            </button>
+            <button type="button" role="menuitem" data-theme="dark" class="w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-left font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">dark_mode</span>
+              <span data-design-text-token="label-sm">Sombre</span>
+            </button>
+            <button type="button" role="menuitem" data-theme="system" class="w-full flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-left font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Système</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prominent CV CTA -->
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary border border-light-outline dark:border-dark-outline rounded-none shadow-[3px_3px_0px_0px_#111111] dark:shadow-[3px_3px_0px_0px_#000000] font-label">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+        <span data-design-text-token="label-md" class="text-label-md">Télécharger mon CV</span>
+      </button>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl">
+      <!-- Single-Column Hero Header -->
+      <section class="grid grid-cols-1 gap-gutter-lg">
+        <!-- Square Photo with Offset Shadow -->
+        <div class="aspect-square w-full border border-light-outline dark:border-dark-outline rounded-none shadow-[6px_6px_0px_0px_#111111] dark:shadow-[6px_6px_0px_0px_#000000] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJI_1f3boqcZfIpriOZMTuxHFl1kTJxJJf6f7mBhbAl7HI6W-LDA_0aHZ6WuoHe4rspnigzpvNMMg-36ccJZCSj7jjAmRZ5YEpHBQBwTDoUSO3QtX81AQfMIByaBFPrcNKeq3mdXAig2OdGlOHATBlE8MTmbRlN10rgQmgo82pfD_2bfd-C2_Wz7PhhkheMOLPuy6J_KOsqG6UIcqbJYtO5EF3JnGNSDD1bnboo1bRYIm4oqSrWyUeg" alt="Portrait de Benjamin Ohandja" class="w-full h-full object-cover object-top" data-stitch-original-src="3a482ec4fa5ea495===../../uploads/profil-2-52add8.jpg">
+        </div>
+
+        <!-- Bio, Location, Contact & Stack -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-widest">BENJAMIN OHANDJA</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">Développeur Logiciel</h1>
+          </div>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">Du génie civil au logiciel : je construis des solutions concrètes.</p>
+
+          <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-md">Yaoundé, Cameroun</span>
+            </span>
+            <a href="mailto:bohandja16@gmail.com" class="inline-flex items-center gap-gutter-xs font-label text-label-md underline underline-offset-4">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-md">bohandja16@gmail.com</span>
+            </a>
+            <a href="tel:+237695254182" class="inline-flex items-center gap-gutter-xs font-label text-label-md underline underline-offset-4">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+              <span data-design-text-token="label-md">+237 695 25 41 82</span>
+            </a>
+          </div>
+
+          <!-- Programming Languages -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Langages de programmation</h2>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5382A1" d="M8.85 17.61c-1.08.3-1.76.78-1.76 1.32 0 .96 2.2 1.74 4.91 1.74 2.71 0 4.91-.78 4.91-1.74 0-.5-.6-.95-1.56-1.26.47.2.76.47.76.77 0 .68-1.84 1.23-4.11 1.23-2.27 0-4.11-.55-4.11-1.23 0-.33.36-.62.96-.83zm6.66-2.21c1.12-.36 1.88-.93 1.88-1.58 0-.4-.29-.78-.79-1.08.23.22.36.47.36.73 0 .85-2.22 1.54-4.96 1.54-2.74 0-4.96-.69-4.96-1.54 0-.29.16-.56.44-.79-.58.31-.92.71-.92 1.14 0 1.07 2.43 1.94 5.44 1.94 1.34 0 2.57-.17 3.51-.36zM17.5 11.5c.96 0 1.75.78 1.75 1.75 0 .96-.79 1.75-1.75 1.75h-.75v-3.5h.75zm-1.75-1.5v6.5h1.75c1.79 0 3.25-1.46 3.25-3.25S19.29 10 17.5 10h-1.75z"></path><path fill="#F89820" d="M12.2 8.9c-.95-.78-1.6-1.47-.8-2.66.65-.97 1.95-1.62 1.3-3.24 1.1 1.12 1.83 2.27.85 3.63-.77 1.06-.78 1.62-.15 2.27h-1.2zm2.5 0c-.65-.56-1.05-1.05-.5-1.85.42-.62 1.25-1.07.82-2.15.72.73 1.18 1.48.55 2.38-.5.7-.5 1.08-.07 1.62h-.8z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Java</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" fill="#3178C6"></rect><path fill="#FFFFFF" d="M11.6 13.4H9.4v6.2H7.6v-6.2H5.4v-1.6h6.2v1.6zm6.9 4.5c0 1.2-.9 2-2.5 2-.9 0-1.8-.3-2.4-.7v-1.6c.6.4 1.4.8 2.2.8.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.4-1.1-1.3-.5-2-1.1-2-2.2 0-1.2.9-2 2.4-2 .8 0 1.6.2 2.1.5v1.6c-.5-.3-1.2-.6-1.9-.6-.6 0-1 .2-1 .6 0 .4.4.6 1.3 1 1.4.5 2.1 1.1 2.1 2.4z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">TypeScript</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Technologies -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Technologies</h2>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#6DB33F" d="M21.4 7.5L13.5 3a3 3 0 0 0-3 0L2.6 7.5A3 3 0 0 0 1.1 10v4a3 3 0 0 0 1.5 2.6l7.9 4.5a3 3 0 0 0 3 0l7.9-4.5A3 3 0 0 0 22.9 14v-4a3 3 0 0 0-1.5-2.5z"></path><path fill="#FFFFFF" d="M12 6.5a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1zm3.4 2.1a5 5 0 1 1-6.8 0 1 1 0 1 1 1.4 1.4 3 3 0 1 0 4 0 1 1 0 1 1 1.4-1.4z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Spring Boot</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DD0031" d="M12 2L3 5.2l1.4 11.7L12 22l7.6-5.1L21 5.2 12 2z"></path><path fill="#C3002F" d="M12 2v20l7.6-5.1L21 5.2 12 2z"></path><path fill="#FFFFFF" d="M12 5.3L7.2 16h1.8l1-2.4h4l1 2.4h1.8L12 5.3zm0 3.7l1.3 3.1h-2.6L12 9z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Angular</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#41B883" d="M2 4h4l6 10.4L18 4h4L12 21.3 2 4z"></path><path fill="#35495E" d="M6 4h3.6L12 8.2 14.4 4H18l-6 10.4L6 4z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Vue</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#111111"></circle><path fill="#FFFFFF" d="M8.5 16.5V7.5h1.6l5.9 7.8V7.5h1.4v9h-1.5l-6-7.9v7.9H8.5z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Next.js</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="#E44D26"></circle><circle cx="12" cy="19" r="2.2" fill="#E44D26"></circle><circle cx="18" cy="8.5" r="2.2" fill="#E44D26"></circle><circle cx="18" cy="15.5" r="2.2" fill="#E44D26"></circle><circle cx="7" cy="12" r="2.6" fill="#E44D26"></circle><path stroke="#E44D26" stroke-width="1.6" d="M9.2 10.6l2-3.7m-2 6.5l2 3.7m-1.6-5.1h5.8"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Kafka</span>
+              </span>
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline rounded-none font-label">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2496ED" d="M13 6h2.5v2.5H13V6zm-3 0h2.5v2.5H10V6zm-3 3h2.5v2.5H7V9zm3 0h2.5v2.5H10V9zm3 0h2.5v2.5H13V9zm-6-3h2.5v2.5H7V6zm-3 6h15.5c.8 0 1.4-.4 1.8-1-.3-.6-.9-1-1.6-1h-.7v-.5c0-.8.4-1.5 1-2-.7-.4-1.5-.3-2.1.2-.5.4-.8 1-.8 1.7v.6H4c-.5 0-1 .4-1 1 0 3.6 2.8 6.5 6.8 6.5 4.4 0 8.2-2.7 9.4-6.5H4z"></path></svg>
+                <span data-design-text-token="label-sm" class="text-label-sm">Docker</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section (Single Column on Mobile) -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Quelques projets</h2>
+
+        <div class="grid grid-cols-1 gap-gutter-lg">
+          <!-- Project 1: DiPCo -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-none shadow-[4px_4px_0px_0px_#111111] dark:shadow-[4px_4px_0px_0px_#000000]">
+            <div class="aspect-video w-full overflow-hidden border-b border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdlMlPisQyOYGyOcPR194FnqfHQhZdbPh-0Q7UlH3lujcaQfWEBf077yfTIfA-8BnddOwlaouLwdZSu3p8USyymaovd0kgQVqjFVsb0eZcYpsE-9G-o5SMP6pMtRpRxE6pnpocjYDk6lqCv3CkMd8tAWRtAnA6ijRgUoejWRhRFu-utM2pS8d_sG7ZcQYUYsAjbHX-X3Zl8bLaaLpggVtXInyLzn3LcClafgQsTNsXsxCHKGMw" alt="DiPCo — Aperçu" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300" data-stitch-original-src="71828e91b52dcf2b===../../images/project_dipco.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">DiPCo ( Web )</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Next.js, Payload CMS, Docker</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Site d&#39;une agence de mobilité internationale</p>
+              <div class="pt-gutter-xs">
+                <a href="#dipco" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4">
+                  <span>Plus de détails</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: CS Consulting -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-none shadow-[4px_4px_0px_0px_#111111] dark:shadow-[4px_4px_0px_0px_#000000]">
+            <div class="aspect-video w-full overflow-hidden border-b border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDV_1q3XgXrYL_59Pe4nuwE1iTYmQSdzvon0DI8dAFfQNYq2ubaxYtYKEo8-OO_53eqkurN25oYR18it8RyXeaVsKGxtqsjQwE8pyO5pTzpG-oYYF-GzHQYmmLcH6982w9DDNBuKLi2bItftJCYDOUVku318Jpmxz2Q1hijX44lFC2JvNKD_1lW2Wz9_kF3_RDggFoYWS99HjQG0vnOk9LfvUx86-W4RfitzsZsgDkzbbaNxJ876ekwOdCstmL2" alt="CS Consulting — Aperçu" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300" data-stitch-original-src="01f28be355438b2e===../../images/project_cs_consulting.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">CS Consulting ( Web )</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Payload, Next.js, Docker</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Site d&#39;un cabinet, une page par service</p>
+              <div class="pt-gutter-xs">
+                <a href="#cs-consulting" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4">
+                  <span>Plus de détails</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: ChantierPro -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-none shadow-[4px_4px_0px_0px_#111111] dark:shadow-[4px_4px_0px_0px_#000000]">
+            <div class="aspect-video w-full overflow-hidden border-b border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxb2VMdjvWPlZEvUc2XrLPNuppvwY5a-vRaA-20khiUkybdxvau97W1qihJp_wL0ltvP3bzlPGnNnqBkoT4gXgeN52an_QKRPxmgFq7TAzYhFdDXZlvq_Xs5JhU0xCjNc96tVjXMuYYqdwABJMtKO6RdMAuIalXQHBm9FkO2gFkoAaBEWj8xBDYGrJYrEB3xPuL6H6bZc1eb8y-az22-0u-V_AugiOL6PrlBkyw3BGB9NOWgvp_PTXKj9C" alt="ChantierPro — Aperçu" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300" data-stitch-original-src="4aa51ccec92f8b19===../../images/project_chantierpro.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ChantierPro ( Concept )</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Spring Boot, Kafka, Angular</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Suivi de chantier : équipes, présences, alertes</p>
+              <div class="pt-gutter-xs">
+                <a href="#chantierpro" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4">
+                  <span>Plus de détails</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: BTP Insights -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-none shadow-[4px_4px_0px_0px_#111111] dark:shadow-[4px_4px_0px_0px_#000000]">
+            <div class="aspect-video w-full overflow-hidden border-b border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeMfWc4JL8LNaveNaEnG_--GBSvMvk14VyiW9N12qsWYKiT4dgTrgFJNele18TPWom5buCjJcQVSZR0bDcp7oZk_P0ur9jLNJt1LgHNpxmbXKAHoCTGWsUhi6nvU8umJkfzNVjz-7maKWxXVVralSkO2d28fryD9J6obD1oAWdMW-8Iyr_wizBfA8YI6MRwjG2TuRUhHVZn51vAtdZbW_EKKPvjasOpEfbBYX72cuwZsbVUYdEMRHVnDndbus" alt="BTP Insights — Aperçu" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300" data-stitch-original-src="39f57e2ccac38a70===../../images/project_btp_insights.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <header>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">BTP Insights ( Concept )</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Talend, Power BI</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Tableau de bord des coûts et de l&#39;avancement des chantiers</p>
+              <div class="pt-gutter-xs">
+                <a href="#btp-insights" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4">
+                  <span>Plus de détails</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="https://linkedin.com" data-design-text-token="label-md" class="font-label text-label-md underline underline-offset-4">LinkedIn</a>
+        <a href="https://github.com/bendevtech16" data-design-text-token="label-md" class="font-label text-label-md underline underline-offset-4">GitHub</a>
+        <a href="mailto:bohandja16@gmail.com" data-design-text-token="label-md" class="font-label text-label-md underline underline-offset-4">bohandja16@gmail.com</a>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">© 2026 Benjamin Ohandja</p>
+    </footer>
+
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/45 dark:bg-black/65" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="project-modal-panel" class="w-full max-w-[500px] max-h-[90vh] overflow-y-auto bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-none shadow-[0_16px_40px_rgba(0,0,0,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.65)] p-gutter-md flex flex-col gap-gutter-md">
+      <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md font-bold text-center text-light-on-surface dark:text-dark-on-surface">DiPCo</h2>
+      <div class="aspect-video w-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container-low">
+        <img id="modal-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBdlMlPisQyOYGyOcPR194FnqfHQhZdbPh-0Q7UlH3lujcaQfWEBf077yfTIfA-8BnddOwlaouLwdZSu3p8USyymaovd0kgQVqjFVsb0eZcYpsE-9G-o5SMP6pMtRpRxE6pnpocjYDk6lqCv3CkMd8tAWRtAnA6ijRgUoejWRhRFu-utM2pS8d_sG7ZcQYUYsAjbHX-X3Zl8bLaaLpggVtXInyLzn3LcClafgQsTNsXsxCHKGMw" alt="DiPCo" class="w-full h-full object-cover" data-stitch-original-src="71828e91b52dcf2b===../../images/project_dipco.jpg">
+      </div>
+      <p id="modal-tech" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">NextJs, Payload CMS, Docker</p>
+      <p id="modal-description" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty leading-relaxed">Site web de DiPCo (Diaspo Placement Consulting), une agence camerounaise de mobilité internationale : cours de langues, accompagnement visa et voyages.</p>
+      <div class="pt-gutter-xs flex items-center justify-between gap-gutter-md">
+        <a id="modal-visit" href="https://dipco.example.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4 hover:opacity-75">Visiter</a>
+        <button id="modal-close" type="button" data-design-text-token="label-md" class="ml-auto font-label text-label-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4 hover:opacity-75 cursor-pointer">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="71828e91b52dcf2b===../../images/project_dipco.jpg|||01f28be355438b2e===../../images/project_cs_consulting.jpg|||4aa51ccec92f8b19===../../images/project_chantierpro.jpg|||39f57e2ccac38a70===../../images/project_btp_insights.jpg">
+    (function () {
+      const projects = {
+        '#dipco': {
+          title: 'DiPCo',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBdlMlPisQyOYGyOcPR194FnqfHQhZdbPh-0Q7UlH3lujcaQfWEBf077yfTIfA-8BnddOwlaouLwdZSu3p8USyymaovd0kgQVqjFVsb0eZcYpsE-9G-o5SMP6pMtRpRxE6pnpocjYDk6lqCv3CkMd8tAWRtAnA6ijRgUoejWRhRFu-utM2pS8d_sG7ZcQYUYsAjbHX-X3Zl8bLaaLpggVtXInyLzn3LcClafgQsTNsXsxCHKGMw',
+          tech: 'NextJs, Payload CMS, Docker',
+          description: 'Site web de DiPCo (Diaspo Placement Consulting), une agence camerounaise de mobilité internationale : cours de langues, accompagnement visa et voyages.',
+          url: 'https://dipco.example.com'
+        },
+        '#cs-consulting': {
+          title: 'CS Consulting',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDV_1q3XgXrYL_59Pe4nuwE1iTYmQSdzvon0DI8dAFfQNYq2ubaxYtYKEo8-OO_53eqkurN25oYR18it8RyXeaVsKGxtqsjQwE8pyO5pTzpG-oYYF-GzHQYmmLcH6982w9DDNBuKLi2bItftJCYDOUVku318Jpmxz2Q1hijX44lFC2JvNKD_1lW2Wz9_kF3_RDggFoYWS99HjQG0vnOk9LfvUx86-W4RfitzsZsgDkzbbaNxJ876ekwOdCstmL2',
+          tech: 'Payload, Next.js, Docker',
+          description: 'Site web institutionnel d\u2019un cabinet de conseil, structuré avec une page dédiée par service et une gestion de contenu modulaire sous Payload CMS.',
+          url: 'https://csconsulting.example.com'
+        },
+        '#chantierpro': {
+          title: 'ChantierPro',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDxb2VMdjvWPlZEvUc2XrLPNuppvwY5a-vRaA-20khiUkybdxvau97W1qihJp_wL0ltvP3bzlPGnNnqBkoT4gXgeN52an_QKRPxmgFq7TAzYhFdDXZlvq_Xs5JhU0xCjNc96tVjXMuYYqdwABJMtKO6RdMAuIalXQHBm9FkO2gFkoAaBEWj8xBDYGrJYrEB3xPuL6H6bZc1eb8y-az22-0u-V_AugiOL6PrlBkyw3BGB9NOWgvp_PTXKj9C',
+          tech: 'Spring Boot, Kafka, Angular',
+          description: 'Application de suivi de chantier en temps réel : gestion des équipes, pointage des présences sur site et alertes automatisées via événements Kafka.',
+          url: null
+        },
+        '#btp-insights': {
+          title: 'BTP Insights',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAeMfWc4JL8LNaveNaEnG_--GBSvMvk14VyiW9N12qsWYKiT4dgTrgFJNele18TPWom5buCjJcQVSZR0bDcp7oZk_P0ur9jLNJt1LgHNpxmbXKAHoCTGWsUhi6nvU8umJkfzNVjz-7maKWxXVVralSkO2d28fryD9J6obD1oAWdMW-8Iyr_wizBfA8YI6MRwjG2TuRUhHVZn51vAtdZbW_EKKPvjasOpEfbBYX72cuwZsbVUYdEMRHVnDndbus',
+          tech: 'Talend, Power BI',
+          description: 'Tableau de bord décisionnel dédié au pilotage des coûts, des budgets et de l\u2019avancement physique des chantiers, alimenté par des flux ETL Talend.',
+          url: null
+        }
+      };
+
+      const modal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalImage = document.getElementById('modal-image');
+      const modalTech = document.getElementById('modal-tech');
+      const modalDesc = document.getElementById('modal-description');
+      const modalVisit = document.getElementById('modal-visit');
+      const modalClose = document.getElementById('modal-close');
+
+      function openModal(key) {
+        const p = projects[key];
+        if (!p) return;
+        modalTitle.textContent = p.title;
+        modalImage.src = p.image;
+        modalImage.alt = p.title;
+        modalTech.textContent = p.tech;
+        modalDesc.textContent = p.description;
+        if (p.url) {
+          modalVisit.href = p.url;
+          modalVisit.classList.remove('hidden');
+        } else {
+          modalVisit.classList.add('hidden');
+        }
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      Object.keys(projects).forEach(function (hash) {
+        const link = document.querySelector('a[href="' + hash + '"]');
+        if (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            openModal(hash);
+          });
+        }
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      const themeDropdown = document.getElementById('theme-dropdown');
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeMenu = document.getElementById('theme-menu');
+      const themeActiveIcon = document.getElementById('theme-active-icon');
+      const themeActiveLabel = document.getElementById('theme-active-label');
+      const themeIcons = { light: 'light_mode', dark: 'dark_mode', system: 'desktop_windows' };
+
+      function applyTheme(mode) {
+        if (mode === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (mode === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', prefersDark);
+        }
+      }
+
+      if (themeToggleBtn && themeMenu) {
+        themeToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = themeMenu.classList.toggle('hidden');
+          themeToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        themeMenu.querySelectorAll('[data-theme]').forEach(function (item) {
+          item.addEventListener('click', function () {
+            const mode = item.getAttribute('data-theme');
+            const labelEl = item.querySelector('[data-design-text-token]');
+            if (themeActiveIcon && themeIcons[mode]) themeActiveIcon.textContent = themeIcons[mode];
+            if (themeActiveLabel && labelEl) themeActiveLabel.textContent = labelEl.textContent;
+            applyTheme(mode);
+            themeMenu.classList.add('hidden');
+            themeToggleBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (themeDropdown && !themeDropdown.contains(e.target)) {
+            themeMenu.classList.add('hidden');
+            themeToggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

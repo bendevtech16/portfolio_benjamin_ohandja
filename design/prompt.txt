@@ -1,0 +1,2 @@
+utilise les bonnes pratique d angular pour le projet. le  style doit etreavec tailwidnd css
+ You can hotlink images from the html
