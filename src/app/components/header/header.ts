@@ -8,10 +8,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import {isPlatformBrowser} from '@angular/common';
+import {DOCUMENT, isPlatformBrowser} from '@angular/common';
 import {MatIconModule} from '@angular/material/icon';
+import {PROFILE_INFO} from '../../data/portfolio.data';
 import {Locale, ThemeMode} from '../../models/portfolio.model';
-import {CvGenerator} from '../../services/cv-generator';
 import {PortfolioState} from '../../services/portfolio-state';
 
 interface ThemeOption {
@@ -119,27 +119,39 @@ interface ThemeOption {
         </div>
       </div>
 
-      <!-- Prominent CV CTA -->
-      <button
-        type="button"
-        (click)="onDownloadCv()"
-        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary border border-light-outline dark:border-dark-outline rounded-none shadow-[3px_3px_0px_0px_#111111] dark:shadow-[3px_3px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] transition-transform duration-state-change font-label text-label-md cursor-pointer whitespace-nowrap shrink-0"
-      >
-        <mat-icon
-          aria-hidden="true"
-          class="!text-[18px] !w-[18px] !h-[18px] !leading-none"
-          >{{ cvDownloaded() ? 'check' : 'download' }}</mat-icon
+      <!-- Prominent CV CTA (static PDF file) -->
+      <div class="relative flex flex-col items-end">
+        <button
+          type="button"
+          [disabled]="cvChecking()"
+          (click)="onDownloadCv()"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary border border-light-outline dark:border-dark-outline rounded-none shadow-[3px_3px_0px_0px_#111111] dark:shadow-[3px_3px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] transition-transform duration-state-change font-label text-label-md cursor-pointer disabled:opacity-70 whitespace-nowrap shrink-0"
         >
-        <span>{{
-          cvDownloaded() ? state.t().cvDownloaded : state.t().downloadCv
-        }}</span>
-      </button>
+          <mat-icon
+            aria-hidden="true"
+            class="!text-[18px] !w-[18px] !h-[18px] !leading-none"
+            >{{ cvDownloaded() ? 'check' : 'download' }}</mat-icon
+          >
+          <span>{{
+            cvDownloaded() ? state.t().cvDownloaded : state.t().downloadCv
+          }}</span>
+        </button>
+
+        @if (cvUnavailable()) {
+          <p
+            role="status"
+            class="mt-1 font-label text-label-sm text-red-700 dark:text-red-400 text-right max-w-[320px]"
+          >
+            {{ state.t().cvUnavailable }}
+          </p>
+        }
+      </div>
     </header>
   `,
 })
 export class Header {
   readonly state = inject(PortfolioState);
-  private readonly cvGenerator = inject(CvGenerator);
+  private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
 
   private readonly themeDropdownRef =
@@ -147,6 +159,8 @@ export class Header {
 
   readonly themeMenuOpen = signal(false);
   readonly cvDownloaded = signal(false);
+  readonly cvChecking = signal(false);
+  readonly cvUnavailable = signal(false);
 
   readonly themeOptions: readonly ThemeOption[] = [
     {mode: 'light', icon: 'light_mode'},
@@ -197,18 +211,53 @@ export class Header {
     }
   }
 
-  onDownloadCv(): void {
-    const downloaded = this.cvGenerator.download(this.state.locale());
-    if (!downloaded || !isPlatformBrowser(this.platformId)) {
+  async onDownloadCv(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId) || this.cvChecking()) {
       return;
     }
-    this.cvDownloaded.set(true);
-    if (this.resetTimerId !== null) {
-      window.clearTimeout(this.resetTimerId);
+
+    const locale = this.state.locale();
+    const fileUrl = PROFILE_INFO.cvFiles[locale];
+    const downloadName =
+      locale === 'fr'
+        ? 'Benjamin-Ohandja-CV-FR.pdf'
+        : 'Benjamin-Ohandja-CV-EN.pdf';
+
+    this.cvUnavailable.set(false);
+    this.cvChecking.set(true);
+
+    try {
+      const response = await fetch(fileUrl, {method: 'HEAD'});
+      const contentType = (
+        response.headers.get('content-type') ?? ''
+      ).toLowerCase();
+      const isPdfFile = response.ok && !contentType.includes('text/html');
+
+      if (!isPdfFile) {
+        this.cvUnavailable.set(true);
+        return;
+      }
+
+      const anchor = this.document.createElement('a');
+      anchor.href = fileUrl;
+      anchor.download = downloadName;
+      anchor.rel = 'noopener';
+      this.document.body.appendChild(anchor);
+      anchor.click();
+      this.document.body.removeChild(anchor);
+
+      this.cvDownloaded.set(true);
+      if (this.resetTimerId !== null) {
+        window.clearTimeout(this.resetTimerId);
+      }
+      this.resetTimerId = window.setTimeout(() => {
+        this.cvDownloaded.set(false);
+        this.resetTimerId = null;
+      }, 2400);
+    } catch {
+      this.cvUnavailable.set(true);
+    } finally {
+      this.cvChecking.set(false);
     }
-    this.resetTimerId = window.setTimeout(() => {
-      this.cvDownloaded.set(false);
-      this.resetTimerId = null;
-    }, 2400);
   }
 }
