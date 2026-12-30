@@ -10,10 +10,10 @@ export const PROFILE_INFO = {
   email: 'bohandja16@gmail.com',
   phoneDisplay: '+237 695 25 41 82',
   phoneHref: 'tel:+237695254182',
-  linkedinUrl: 'https://linkedin.com',
+  linkedinUrl: 'https://www.linkedin.com/in/benjamin-ohandja-358199241',
   githubUrl: 'https://github.com/bendevtech16',
   whatsappUrl: 'https://wa.me/237695254182',
-  portraitUrl: '/assets/aistudio/PROFIL__2__52add8d3.jpeg',
+  portraitUrl: '/assets/aistudio/profil.jpeg',
   cvFiles: {
     fr: '/assets/aistudio/CV_BENJAMIN-OHANDJA_7de8686f.pdf',
     en: '/assets/aistudio/CV_BENJAMIN-OHANDJA_7de8686f.pdf',
