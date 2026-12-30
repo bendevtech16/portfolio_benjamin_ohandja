@@ -48,12 +48,12 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
       fr: 'Site web de DiPCo (Diaspo Placement Consulting), une agence camerounaise de mobilité internationale : cours de langues, accompagnement visa et voyages.',
       en: 'Website for DiPCo (Diaspo Placement Consulting), a Cameroonian international mobility agency: language courses, visa assistance, and travel services.',
     },
-    image: '/assets/images/project_dipco_1798122340204.jpg',
+    image: '/assets/images/dipco.png',
     imageAlt: {
       fr: 'DiPCo — Aperçu',
       en: 'DiPCo — Preview',
     },
-    url: 'https://dipco.example.com',
+    url: 'https://dipcogroup.com/fr',
     repoUrl: null,
     source: 'seed',
   },
@@ -71,7 +71,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
       fr: 'Site web institutionnel d’un cabinet de conseil, structuré avec une page dédiée par service et une gestion de contenu modulaire sous Payload CMS.',
       en: 'Corporate website for a consulting firm, structured with a dedicated page per service and modular content management powered by Payload CMS.',
     },
-    image: '/assets/images/project_cs_consulting_1798122339695.jpg',
+    image: '/assets/images/cs-consulting.png',
     imageAlt: {
       fr: 'CS Consulting — Aperçu',
       en: 'CS Consulting — Preview',
@@ -117,7 +117,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
       fr: 'Tableau de bord décisionnel dédié au pilotage des coûts, des budgets et de l’avancement physique des chantiers, alimenté par des flux ETL Talend.',
       en: 'Business intelligence dashboard for monitoring construction costs, budgets, and physical site progress, fed by Talend ETL pipelines.',
     },
-    image: '/assets/images/project_btp_insights_1798122339222.jpg',
+    image: '/assets/images/btp.jpg',
     imageAlt: {
       fr: 'BTP Insights — Aperçu',
       en: 'BTP Insights — Preview',
@@ -140,7 +140,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
       fr: 'Conception et développement de ce portfolio personnel sous Angular 21 (zoneless, signaux) et Tailwind CSS v4. Inclut une architecture extensible pilotée par un registre d’outils, le filtrage dynamique Web & Mobile, le thème clair/sombre/système, le téléchargement direct du CV PDF et un espace /admin sans base de données.',
       en: 'Design and development of this personal portfolio built with Angular 21 (zoneless, signals) and Tailwind CSS v4. Features an extensible tool-registry architecture, dynamic Web & Mobile filtering, light/dark/system theming, direct PDF CV download, and a database-free /admin studio.',
     },
-    image: '/assets/images/project_portfolio_wireframe_1798321951426.jpg',
+    image: '/assets/images/portfolio.png',
     imageAlt: {
       fr: 'Portfolio Personnel — Aperçu',
       en: 'Personal Portfolio — Preview',
