@@ -135,4 +135,6 @@ npx ng test --watch=false
 
 ## Note sécurité
 
-Le verrou de `/admin` protège l’accès visuel côté navigateur sans serveur ni base de données. Les données réellement visibles par tous les recruteurs proviennent exclusivement du code versionné dans votre dépôt GitHub (`src/app/data/portfolio.data.ts`).
+Le verrou de `/admin` protège l’accès visuel côté navigateur sans serveur ni base de données. Les données réellement visibles par tous les recruteurs proviennent exclusivement du code versionné dans votre dépôt GitHub (`src/app/data/portfolio.data.ts`). 
+
+************************************ bien jouer ***************************************
